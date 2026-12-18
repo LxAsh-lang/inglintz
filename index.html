@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B14">
+  <title>INGLINTZ — Your World</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #080B14;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #20283a;
+      position: sticky;
+      top: 0;
+      background: #080B14;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #168BFF;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 21px;
+    }
+
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 22px 16px 100px;
+    }
+
+    .welcome {
+      margin-bottom: 22px;
+    }
+
+    .welcome h1 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .welcome p {
+      color: #8993a8;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 25px;
+      border-bottom: 1px solid #20283a;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 12px 0;
+      color: #8993a8;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      color: #168BFF;
+      border-bottom: 2px solid #168BFF;
+      font-weight: bold;
+    }
+
+    .composer, .post {
+      background: #111827;
+      border: 1px solid #20283a;
+      border-radius: 15px;
+      padding: 17px;
+      margin-bottom: 18px;
+    }
+
+    .composer textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      color: white;
+      font: inherit;
+      min-height: 55px;
+      margin: 15px 0;
+    }
+
+    .composer textarea::placeholder {
+      color: #8993a8;
+    }
+
+    .post-button {
+      background: #168BFF;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #168BFF;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .muted {
+      color: #8993a8;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .post-content {
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: flex;
+      gap: 22px;
+      margin-top: 18px;
+      color: #8993a8;
+    }
+
+    .actions button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .actions button.liked {
+      color: #168BFF;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0c1220;
+      border-top: 1px solid #20283a;
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 5px;
+      z-index: 10;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #8993a8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    nav button:first-child {
+      color: #168BFF;
+    }
+
+    nav span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">INGLINTZ.</div>
+    <div class="header-icons">
+      <span>⌕</span>
+      <span>♧</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h1>Your world.</h1>
+      <p>Discover. Create. Express yourself.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" onclick="changeFeed(this)">For You</button>
+      <button class="tab" onclick="changeFeed(this)">Following</button>
+      <button class="tab" onclick="changeFeed(this)">Trending</button>
+    </div>
+
+    <section class="composer">
+      <strong>What's happening?</strong>
+      <textarea id="postInput" placeholder="Share something with the world..."></textarea>
+      <div style="text-align:right">
+        <button class="post-button" onclick="createPost()">Post →</button>
+      </div>
+    </section>
+
+    <section id="feed">
+      <article class="post">
+        <div class="post-top">
+          <div class="avatar">I</div>
+          <div>
+            <strong>INGLINTZ</strong>
+            <div class="muted">Welcome to something new.</div>
+          </div>
+        </div>
+        <div class="post-content">
+          This is your space. Your creativity, your ideas, your world. Welcome to INGLINTZ.
+        </div>
+        <div class="actions">
+          <button onclick="likePost(this)">♡ Like</button>
+          <button>◯ Comment</button>
+          <button>↗ Share</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav>
+    <button><span>⌂</span>Home</button>
+    <button><span>⌕</span>Discover</button>
+    <button><span>＋</span>Create</button>
+    <button><span>◯</span>Messages</button>
+    <button><span>♙</span>Profile</button>
+  </nav>
+
+  <script>
+    function changeFeed(button) {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+      });
+      button.classList.add("active");
+    }
+
+    function createPost() {
+      const input = document.getElementById("postInput");
+      const content = input.value.trim();
+
+      if (!content) return;
+
+      const post = document.createElement("article");
+      post.className = "post";
+
+      const top = document.createElement("div");
+      top.className = "post-top";
+      top.innerHTML = '<div class="avatar">Y</div><div><strong>You</strong><div class="muted">Just now</div></div>';
+
+      const body = document.createElement("div");
+      body.className = "post-content";
+      body.textContent = content;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      actions.innerHTML = '<button onclick="likePost(this)">♡ Like</button><button>◯ Comment</button><button>↗ Share</button>';
+
+      post.append(top, body, actions);
+      document.getElementById("feed").prepend(post);
+      input.value = "";
+    }
+
+    function likePost(button) {
+      button.classList.toggle("liked");
+      button.textContent = button.classList.contains("liked") ? "♥ Liked" : "♡ Like";
+    }
+  </script>
+
+</body>
+</html>
