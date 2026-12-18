@@ -263,6 +263,8 @@
   </nav>
 
   <script>
+    const feed = document.getElementById("feed");
+feed.innerHTML = localStorage.getItem("inglintz_posts") || feed.innerHTML;
     function changeFeed(button) {
       document.querySelectorAll(".tab").forEach(tab => {
         tab.classList.remove("active");
@@ -293,6 +295,7 @@
 
       post.append(top, body, actions);
       document.getElementById("feed").prepend(post);
+      localStorage.setItem("inglintz_posts", feed.innerHTML);
       input.value = "";
     }
 
